@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d_0,d_1,p,q$ be positive integers. Testers $A=(A_j)_{j=1}^p$ and $B=(B_k)_{k=1}^q$ act on $\\mathbb C^{d_1}\\otimes\\mathbb C^{d_0}$, with output first and input second.",
+      "id": "dimensions-and-outcomes",
+      "lean_fragment": "∀ (d₀ d₁ p q : ℕ), 0 < d₀ → 0 < d₁ → 0 < p → 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each effect is positive semidefinite, and $\\sum_j A_j=I_{d_1}\\otimes\\rho$ and $\\sum_k B_k=I_{d_1}\\otimes\\sigma$, where $\\rho,\\sigma$ are positive semidefinite input matrices of trace one.",
+      "id": "effects-and-normalization",
+      "lean_fragment": "SedlakTester.IsDensity ρ → SedlakTester.IsDensity σ →\n      SedlakTester.HasNormalization A ρ → SedlakTester.HasNormalization B σ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The robustness $R_{\\mathrm t}(A,B)$ is the infimum of the weights $\\lambda\\in[0,1]$ for which there exist separate noise testers $E=(E_j)$, $F=(F_k)$ and a joint tester $C=(C_{jk})$ satisfying\n$$\n\\sum_k C_{jk}=(1-\\lambda)A_j+\\lambda E_j,\\qquad\n\\sum_j C_{jk}=(1-\\lambda)B_k+\\lambda F_k.\n$$\nEach witness is a tester on the same input and output spaces, with its own density matrix in its normalization identity. The finite-dimensional feasible weights attain their infimum, so it is the minimum in Definition 9. Proposition 10 gives the universal upper bound $1/2$.",
+      "id": "compatibility-and-robustness",
+      "lean_fragment": "sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ CompatibleAt weight A B}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every maximally incompatible pair of one-step quantum testers be orthogonal? In the notation below, does the following implication hold for every pair of testers?\n$$\nR_{\\mathrm t}(A,B)=\\tfrac12\\quad\\Longrightarrow\\quad A_jB_k=0\\quad\\text{for all }j,k?\n$$\nBy Proposition 12, the conclusion is equivalent to $\\rho\\sigma=0$ for their normalization states.",
+      "id": "maximality-implies-orthogonality",
+      "lean_fragment": "SedlakTester.robustness A B = (1 / 2 : ℝ) → ∀ j k, A j * B k = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b73b4799592b035bc1bc1494b7283310d2bb3f3",
+  "reading": {
+    "en": {
+      "contribution": "The implication characterizes the pairs requiring maximal noise when combined with the proved reverse direction and Proposition 12.",
+      "credit": "Michal Sedlák, Daniel Reitzner, Giulio Chiribella and Mário Ziman posed the question and proved the reverse implication and the orthogonality equivalence. ElonSG gave the covering SDP argument in TrureTuring issue #24241. The fixed TrureTuring declaration result proves the criterion by a constructive joint cover.",
+      "motivation": "The robustness quantifies how much separately chosen noise is needed to turn two one-step process testers into compatible marginals. The authors proved that two orthogonal testers require the universal maximum of one half and asked whether maximality forces orthogonality.",
+      "statement": "Must every maximally incompatible pair of one-step quantum testers be orthogonal? In the notation below, does the following implication hold for every pair of testers?\n$$\nR_{\\mathrm t}(A,B)=\\tfrac12\\quad\\Longrightarrow\\quad A_jB_k=0\\quad\\text{for all }j,k?\n$$\nBy Proposition 12, the conclusion is equivalent to $\\rho\\sigma=0$ for their normalization states.",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman question on orthogonality of maximally incompatible one-step testers"
+    },
+    "zh": {
+      "contribution": "结合论文已证的反向蕴含与命题 12，此问给出只用两个输入归一化态就能判断鲁棒性是否达到最大值的判据。",
+      "credit": "Michal Sedlák、Daniel Reitzner、Giulio Chiribella 与 Mário Ziman 提出此问，并证明反向蕴含和两种正交判据的等价性。ElonSG 在 TrureTuring #24241 给出覆盖型半定规划证明。固定版本的 TrureTuring 定理以构造联合覆盖的方式证明判据。",
+      "motivation": "不相容鲁棒性衡量使两套单步量子测试器可作同一联合测试器边缘所需的噪声。论文证明正交的测试器需要达到普遍上界的噪声，并问达到该上界能否推出正交。",
+      "statement": "任意一对达到最大不相容度的单步量子测试器是否必定正交？用下列记号，这等价于问每对测试器是否满足\n$$\nR_{\\mathrm t}(A,B)=\\tfrac12\\quad\\Longrightarrow\\quad \\text{对所有 }j,k,\\ A_jB_k=0?\n$$\n由命题 12，结论等价于归一化态满足 $\\rho\\sigma=0$。",
+      "title": "Sedlák–Reitzner–Chiribella–Ziman 关于最大不相容单步量子测试器正交性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-225500-C72A-SedlakMaximalTesterOrthogonality",
+  "review_scope": {
+    "boundary_cases": "Singleton dimensions and outcome sets and singular densities are included. A trace-one input density excludes an empty input space. With a positive output dimension the trace-one normalization excludes empty test outcomes. At weight one, take a fixed input density and a joint tester concentrated on a single pair of outcomes, with its marginals as the two noise testers.",
+    "correspondence": {
+      "conclusion": "For every pair of outcomes j and k the matrix product A_j B_k is zero. Proposition 12 proves equivalence to the product of the two input normalization states vanishing. The question at the end of §V.C is the implication from maximal incompatibility to orthogonality.",
+      "correspondence": "The four clause anchors identify the finite tester domain, normalization, feasible mixing weights and the requested implication in the frozen manuscript and Lean definition.",
+      "definitions": "Definition 1 and Eqs. (5a)–(5b) give positive effects with output identity tensored with an input density matrix. Definitions 6, 8 and 9 give joint tester marginals, two noise testers mixed at a common weight in [0,1], and the least feasible weight. Definitions 10 and 11 specify maximality as one half and orthogonality as vanishing cross products.",
+      "hypotheses": "Both tester families have positive effects and sum to the output identity tensored with their respective trace-one positive input matrices. The sole antecedent beyond the tester assumptions is maximal robustness.",
+      "reviewer": "site-review-MLnJ8p3PsKu68Ph5fYEd6sXg2wCLBxf_rnAGZyhTgac",
+      "scope": "The question is about the orthogonality of pairs of finite one-step testers at maximal incompatibility. It allows mixed normalization states and general tester effects, including noncommuting effects and pairs with different normalizations.",
+      "source_statement": "End of §V.C, p. 10 of arXiv:1511.00976v2 asks “It is an open problem whether maximally incompatible testers must be orthogonal.”"
+    },
+    "dependencies": "The target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.Matrix.Kronecker. Its local definitions use matrix positivity, traces, Kronecker products, finite sums, real scalar multiplication and the real infimum.",
+    "domains": "For every positive finite input and output dimension and every two positive finite outcome counts, work over complex matrices in output–input order. The two normalization states are independently quantified. Finite-dimensional Hilbert spaces and finite outcome sets can be coordinatized and relabelled by Fin. The finite matrix domain is the one of the source’s Choi construction and Proposition 12.",
+    "nonvacuity": "The feasible witness tuples up to weight one form a nonempty compact set. Density matrices are compact, tester effect traces are bounded by the trace of the normalization, and positivity, normalization and marginal equalities are closed. Projection to the mixing weight gives a nonempty compact set, so the infimum agrees with the minimum in Definition 9. The optical T_H and T_V of §V.B realize one half.",
+    "preparer": "site-publication-1b73b4799592b035bc1bc1494b7283310d2bb3f3",
+    "reviewer": "site-review-MLnJ8p3PsKu68Ph5fYEd6sXg2wCLBxf_rnAGZyhTgac",
+    "source_sha256": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586",
+    "target_digest": "352d45bf2c771b86b58939b21d394a8431bccc08bfaf21e884f29e70f7c28d31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Sedlák",
+      "Daniel Reitzner",
+      "Giulio Chiribella",
+      "Mário Ziman"
+    ],
+    "locator": "End of §V.C, p. 10, “It is an open problem whether maximally incompatible testers must be orthogonal.” See Definitions 10–11 and Proposition 12 on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Sedlák, Reitzner, Chiribella and Ziman prove the reverse implication and identify the two orthogonality criteria in §V.C. TrureTuring issue #24241 records a written proof of the open direction using saturation in a covering SDP. The fixed TrureTuring Lean theorem proves the full criterion by constructing a feasible cover at a mixing weight strictly below one half whenever the normalization states are nonorthogonal.",
+    "revision": "1b73b4799592b035bc1bc1494b7283310d2bb3f3",
+    "sha256": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586"
+  },
+  "source_digest": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586",
+  "sources": {
+    "README.md": {
+      "sha256": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\n\nopen scoped BigOperators ComplexOrder\n\nabbrev SedlakTester.Input (d₀ : ℕ) := Matrix (Fin d₀) (Fin d₀) ℂ\n\nabbrev SedlakTester.Effect (d₀ d₁ : ℕ) :=\n  Matrix (Fin d₁ × Fin d₀) (Fin d₁ × Fin d₀) ℂ\n\ndef SedlakTester.IsDensity {d₀ : ℕ} (ρ : Input d₀) : Prop :=\n  ρ.PosSemidef ∧ ρ.trace = 1\n\ndef SedlakTester.HasNormalization {d₀ d₁ : ℕ} {ι : Type} [Fintype ι]\n    (A : ι → Effect d₀ d₁) (ρ : Input d₀) : Prop :=\n  (∀ j, (A j).PosSemidef) ∧ ∑ j, A j = Matrix.kronecker (1 : Input d₁) ρ\n\ndef SedlakTester.IsTester {d₀ d₁ : ℕ} {ι : Type} [Fintype ι]\n    (A : ι → Effect d₀ d₁) : Prop :=\n  (∀ j, (A j).PosSemidef) ∧\n    ∃ ρ : Input d₀, IsDensity ρ ∧ ∑ j, A j = Matrix.kronecker (1 : Input d₁) ρ\n\n/-- Independent noise testers, with the same mixing weight, yield joint marginals. -/\ndef SedlakTester.CompatibleAt {d₀ d₁ p q : ℕ} (weight : ℝ)\n    (A : Fin p → Effect d₀ d₁) (B : Fin q → Effect d₀ d₁) : Prop :=\n  ∃ (E : Fin p → Effect d₀ d₁) (F : Fin q → Effect d₀ d₁)\n    (C : Fin p × Fin q → Effect d₀ d₁),\n    IsTester E ∧ IsTester F ∧ IsTester C ∧\n      (∀ j, ∑ k, C (j, k) = (1 - weight) • A j + weight • E j) ∧\n      (∀ k, ∑ j, C (j, k) = (1 - weight) • B k + weight • F k)\n\n/-- Robustness of incompatibility in the mixing-weight convention of Definition 9. -/\nnoncomputable def SedlakTester.robustness {d₀ d₁ p q : ℕ}\n    (A : Fin p → Effect d₀ d₁) (B : Fin q → Effect d₀ d₁) : ℝ :=\n  sInf {weight : ℝ | 0 ≤ weight ∧ weight ≤ 1 ∧ CompatibleAt weight A B}\n\n/-- The open implication in §V.C of arXiv:1511.00976v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d₀ d₁ p q : ℕ), 0 < d₀ → 0 < d₁ → 0 < p → 0 < q →\n    ∀ (A : Fin p → SedlakTester.Effect d₀ d₁) (B : Fin q → SedlakTester.Effect d₀ d₁)\n      (ρ σ : SedlakTester.Input d₀),\n      SedlakTester.IsDensity ρ → SedlakTester.IsDensity σ →\n      SedlakTester.HasNormalization A ρ → SedlakTester.HasNormalization B σ →\n      SedlakTester.robustness A B = (1 / 2 : ℝ) → ∀ j k, A j * B k = 0\n",
+    "state": "preparing",
+    "target_digest": "352d45bf2c771b86b58939b21d394a8431bccc08bfaf21e884f29e70f7c28d31"
+  },
+  "target_id": "proposition"
+}
