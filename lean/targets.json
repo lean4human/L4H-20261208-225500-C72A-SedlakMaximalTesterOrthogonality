@@ -24,6 +24,30 @@
           "value": "该蕴含给出达到普遍噪声阈值的必要条件。结合原文的充分条件，只需考查两个输入归一化态即可判定不相容鲁棒性是否达到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton dimensions and outcome sets and singular densities are included. A trace-one input density excludes an empty input space. With a positive output dimension the trace-one normalization excludes empty test outcomes. At weight one, take a fixed input density and a joint tester concentrated on a single pair of outcomes, with its marginals as the two noise testers.",
+        "correspondence": {
+          "conclusion": "For every pair of outcomes j and k the matrix product A_j B_k is zero. Proposition 12 proves equivalence to the product of the two input normalization states vanishing. The question at the end of §V.C is the implication from maximal incompatibility to orthogonality.",
+          "correspondence": "The four clause anchors identify the finite tester domain, normalization, feasible mixing weights and the requested implication in the frozen manuscript and Lean definition.",
+          "definitions": "Definition 1 and Eqs. (5a)–(5b) give positive effects with output identity tensored with an input density matrix. Definitions 6, 8 and 9 give joint tester marginals, two noise testers mixed at a common weight in [0,1], and the least feasible weight. Definitions 10 and 11 specify maximality as one half and orthogonality as vanishing cross products.",
+          "hypotheses": "Both tester families have positive effects and sum to the output identity tensored with their respective trace-one positive input matrices. The sole antecedent beyond the tester assumptions is maximal robustness.",
+          "reviewer": "site-review-MLnJ8p3PsKu68Ph5fYEd6sXg2wCLBxf_rnAGZyhTgac",
+          "scope": "The question is about the orthogonality of pairs of finite one-step testers at maximal incompatibility. It allows mixed normalization states and general tester effects, including noncommuting effects and pairs with different normalizations.",
+          "source_statement": "End of §V.C, p. 10 of arXiv:1511.00976v2 asks “It is an open problem whether maximally incompatible testers must be orthogonal.”"
+        },
+        "dependencies": "The target imports Mathlib.Analysis.Matrix.Order and Mathlib.LinearAlgebra.Matrix.Kronecker. Its local definitions use matrix positivity, traces, Kronecker products, finite sums, real scalar multiplication and the real infimum.",
+        "domains": "For every positive finite input and output dimension and every two positive finite outcome counts, work over complex matrices in output–input order. The two normalization states are independently quantified. Finite-dimensional Hilbert spaces and finite outcome sets can be coordinatized and relabelled by Fin. The finite matrix domain is the one of the source’s Choi construction and Proposition 12.",
+        "evidence": {
+          "audit_sha256": "8707f78a8670ac421aba7c35c158365b0cc3cd411e347ba7c47137cf1462560e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "95c6748917f901ea0540d6118ab1ac6f31618e3c78017785b6d736a105ba3f30"
+        },
+        "nonvacuity": "The feasible witness tuples up to weight one form a nonempty compact set. Density matrices are compact, tester effect traces are bounded by the trace of the normalization, and positivity, normalization and marginal equalities are closed. Projection to the mixing weight gives a nonempty compact set, so the infimum agrees with the minimum in Definition 9. The optical T_H and T_V of §V.B realize one half.",
+        "preparer": "site-publication-1b73b4799592b035bc1bc1494b7283310d2bb3f3",
+        "reviewer": "site-review-MLnJ8p3PsKu68Ph5fYEd6sXg2wCLBxf_rnAGZyhTgac",
+        "source_sha256": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586",
+        "target_digest": "352d45bf2c771b86b58939b21d394a8431bccc08bfaf21e884f29e70f7c28d31"
+      },
       "source": {
         "authors": [
           "Michal Sedlák",
@@ -37,7 +61,7 @@
         "revision": "1b73b4799592b035bc1bc1494b7283310d2bb3f3",
         "sha256": "f299daa93f2aa0f27fcfa64d6641f1352100f149f81d7940788a0eee6ef1d586"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "352d45bf2c771b86b58939b21d394a8431bccc08bfaf21e884f29e70f7c28d31"
     }
   }
